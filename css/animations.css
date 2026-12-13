@@ -1,0 +1,140 @@
+.cover {
+  aspect-ratio: 1.333333;
+  background-color: var(--color-cover-bg);
+  background-image: url("../assets/game-cover-art-640.jpg");
+  background-size: 400% 300%;
+  background-position: var(--cover-x, 0%) var(--cover-y, 0%);
+}
+
+.cover--dunes { --cover-x: calc(100% / 3); }
+.cover--moon { --cover-x: calc(200% / 3); }
+.cover--ruins { --cover-x: 100%; }
+.cover--flood { --cover-y: 50%; }
+.cover--hangar { --cover-x: calc(100% / 3); --cover-y: 50%; }
+.cover--snow { --cover-x: calc(200% / 3); --cover-y: 50%; }
+.cover--cavern { --cover-x: 100%; --cover-y: 50%; }
+.cover--relic { --cover-y: 100%; }
+.cover--highway { --cover-x: calc(100% / 3); --cover-y: 100%; }
+.cover--forest { --cover-x: calc(200% / 3); --cover-y: 100%; }
+.cover--citadel { --cover-x: 100%; --cover-y: 100%; }
+
+.gallery {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gallery::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(180deg, var(--color-ribbon-veil) 0%, transparent 24%, transparent 64%, var(--color-ribbon-veil) 100%),
+    radial-gradient(ellipse at 50% 42%, var(--color-scrim-deep) 2%, var(--color-scrim-mid) 36%, var(--color-scrim-soft) 72%, var(--color-ribbon-veil) 100%);
+}
+
+.gallery-perspective {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 44%, var(--color-gallery-bloom-center) 0%, var(--color-gallery-bloom-mid) 43%, transparent 78%);
+}
+
+.gallery-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xs);
+  inline-size: clamp(25rem, 114vw, 90rem);
+  transform: rotate(-9deg);
+}
+
+.gallery .cover {
+  border: 1px solid var(--color-cover-edge);
+  border-radius: var(--radius-md);
+  background-origin: border-box;
+}
+
+.gallery .cover:nth-child(n + 5) { display: none; }
+
+@media (max-width: 47.999rem) {
+  .gallery-track { transform: translateY(-3.75rem) rotate(-9deg); }
+}
+
+@media (min-width: 48rem) {
+  .cover { background-image: url("../assets/game-cover-art-1280.jpg"); }
+}
+
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  @supports (transform-style: preserve-3d) and (perspective: 1000px) {
+    .hero[data-motion] .gallery-perspective { perspective: 1350px; }
+
+    .hero[data-motion] .gallery-parallax,
+    .hero[data-motion] .gallery-tilt,
+    .hero[data-motion] .gallery-track { transform-style: preserve-3d; }
+
+    .hero[data-motion] .gallery-parallax {
+      transform: rotateX(var(--pointer-x, 0deg)) rotateY(var(--pointer-y, 0deg));
+    }
+
+    .hero[data-motion] .gallery-tilt { transform: rotateZ(-9deg) rotateX(-6deg); }
+
+    .hero[data-motion] .gallery-track {
+      --gallery-radius: clamp(18rem, 36vw, 36rem);
+      --cover-width: clamp(8rem, 17vw, 17rem);
+      position: relative;
+      display: block;
+      inline-size: 0;
+      block-size: 0;
+      transform: rotateY(15deg);
+      animation: gallery-turn 34s linear infinite;
+    }
+
+    .hero[data-motion] .gallery .cover {
+      display: block;
+      position: absolute;
+      inline-size: var(--cover-width);
+      transform: translate(-50%, -50%) rotateY(calc(var(--index) * 30deg)) translateZ(var(--gallery-radius));
+      backface-visibility: hidden;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-motion] .kinetic-word > span {
+    animation: play-wave 3.5s ease-in-out var(--stagger, 0ms) infinite;
+  }
+
+  .kinetic-word > span:nth-child(2) { --stagger: 75ms; }
+  .kinetic-word > span:nth-child(3) { --stagger: 150ms; }
+  .kinetic-word > span:nth-child(4) { --stagger: 225ms; }
+  .kinetic-word > span:nth-child(5) { --stagger: 300ms; }
+
+  .hero[data-entrance] .headline-line { overflow: clip; }
+  .hero[data-entrance] .headline-line > span {
+    animation: headline-reveal 800ms var(--ease-out) both;
+  }
+  .hero[data-entrance] .headline-line:nth-child(2) > span { animation-delay: 85ms; }
+
+  .hero[data-motion="paused"] :is(.gallery-track, .kinetic-word > span) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes gallery-turn {
+  from { transform: rotateY(15deg); }
+  to { transform: rotateY(375deg); }
+}
+
+@keyframes play-wave {
+  0%, 36%, 100% { transform: none; }
+  15% { transform: translateY(-0.065em) scaleY(1.08); }
+  25% { transform: translateY(0.025em) scaleY(0.96); }
+}
+
+@keyframes headline-reveal {
+  from { transform: translateY(105%); opacity: 0.25; }
+  to { transform: none; opacity: 1; }
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover, publish, and play browser games built with AI.">
+  <meta name="theme-color" content="#000000">
+  <title>AIdevGame | Built with AI. Made to Play.</title>
+  <link rel="preload" href="./assets/fonts/stack-sans-headline-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <noscript>
+    <style>
+      @media (max-width: 47.999rem) {
+        .site-header .menu-toggle {
+          display: none;
+        }
+
+        .menu-toggle[aria-expanded="false"]+.site-nav {
+          display: flex;
+        }
+      }
+    </style>
+  </noscript>
+  <script type="module" src="./js/ribbon-bg.js"></script>
+  <script type="module" src="./js/text-blur.js"></script>
+  <script type="module" src="./js/magic-frames.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="opening">
+    <header class="site-header">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>AIdev<span>Game</span></a>
+      <button class="menu-toggle text-link" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <div class="nav-pages">
+          <a class="text-link" href="./explore.html">Explore</a>
+          <a class="text-link" href="#about">About</a>
+        </div>
+        <div class="nav-actions">
+          <a class="text-link" href="./login.html">Sign In</a>
+          <a class="button button--outline" href="./publish.html">Publish Game</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="gallery" aria-hidden="true">
+          <div class="gallery-perspective">
+            <div class="gallery-parallax">
+              <div class="gallery-tilt">
+                <div class="gallery-track">
+                  <div class="cover cover--orbital" style="--index:0"></div>
+                  <div class="cover cover--dunes" style="--index:1"></div>
+                  <div class="cover cover--moon" style="--index:2"></div>
+                  <div class="cover cover--ruins" style="--index:3"></div>
+                  <div class="cover cover--flood" style="--index:4"></div>
+                  <div class="cover cover--hangar" style="--index:5"></div>
+                  <div class="cover cover--snow" style="--index:6"></div>
+                  <div class="cover cover--cavern" style="--index:7"></div>
+                  <div class="cover cover--relic" style="--index:8"></div>
+                  <div class="cover cover--highway" style="--index:9"></div>
+                  <div class="cover cover--forest" style="--index:10"></div>
+                  <div class="cover cover--citadel" style="--index:11"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-content">
+          <h1 class="hero-title" id="hero-title">
+            <span class="headline-line"><span>Built with AI.</span></span>
+            <span class="headline-line"><span>Made to <span class="sr-only">Play.</span><span class="kinetic-word"
+                  aria-hidden="true"><span>P</span><span>l</span><span>a</span><span>y</span><span>.</span></span></span></span>
+          </h1>
+          <p>Discover, publish, and play browser games built with AI.</p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="./explore.html">Explore Games</a>
+            <a class="button button--outline" href="./publish.html">Publish Your Game</a>
+          </div>
+        </div>
+        <div class="hero-footer">
+          <span>Concept art preview</span>
+          <button class="motion-toggle text-link" type="button" hidden>
+            <span class="motion-icon" aria-hidden="true"></span><span class="motion-label">Pause motion</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="content-section" aria-labelledby="explore">
+        <div class="section-intro">
+          <div class="section-intro-copy">
+            <h2 id="explore" tabindex="-1">Explore Games</h2>
+            <p>Browse published browser games in Closed Beta, or preview the concept artwork from the gallery.</p>
+          </div>
+          <a class="button button--outline" href="./explore.html">Open directory</a>
+        </div>
+        <div class="preview-grid">
+          <figure>
+            <div class="cover cover--orbital" role="img" aria-label="A teal orbital station above a planet"></div>
+            <figcaption>Orbital Station</figcaption>
+          </figure>
+          <figure>
+            <div class="cover cover--dunes" role="img" aria-label="A racing vehicle crossing orange desert dunes"></div>
+            <figcaption>Dune Run</figcaption>
+          </figure>
+          <figure>
+            <div class="cover cover--moon" role="img" aria-label="A temple under a violet moon"></div>
+            <figcaption>Moon Temple</figcaption>
+          </figure>
+          <figure>
+            <div class="cover cover--ruins" role="img" aria-label="Mossy ruins beside a waterfall"></div>
+            <figcaption>Waterfall Ruins</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="content-section about-section" aria-labelledby="about">
+        <div class="section-intro">
+          <div class="section-intro-copy">
+            <h2 id="about" tabindex="-1">About AIdevGame</h2>
+            <p>AIdevGame is a directory for games that run in the browser. Creators share a playable link and explain
+              how they built it with AI.</p>
+            <p lang="th">พื้นที่ค้นหาและแบ่งปันเกมบนเบราว์เซอร์ที่สร้างด้วยเครื่องมือ AI</p>
+          </div>
+        </div>
+        <div class="bento-grid">
+          <section class="bento-tile bento-tile--wide" aria-labelledby="publish">
+            <div class="bento-tile-copy">
+              <h3 id="publish" tabindex="-1">Publish Your Game</h3>
+              <p class="bento-tile-desc">Approved Closed Beta creators can submit a browser game URL, cover art, play
+                instructions, and the AI tools they used.</p>
+            </div>
+            <a class="text-link" href="./publish.html">Open publisher</a>
+          </section>
+          <section class="bento-tile" aria-labelledby="bento-explore">
+            <div class="bento-tile-copy">
+              <h3 id="bento-explore">Explore Directory</h3>
+              <p class="bento-tile-desc">Filter published browser builds by title, category, or AI tool.</p>
+            </div>
+            <a class="text-link" href="./explore.html">Browse games</a>
+          </section>
+          <section class="bento-tile bento-tile--tall" aria-labelledby="sign-in">
+            <div class="bento-tile-copy">
+              <h3 id="sign-in" tabindex="-1">Sign In</h3>
+              <p class="bento-tile-desc">Use your assigned Closed Beta account to edit drafts and manage listings.</p>
+            </div>
+            <div class="cover cover--orbital bento-tile-media" aria-hidden="true"></div>
+            <a class="text-link" href="./login.html">Sign in to Closed Beta</a>
+          </section>
+          <section class="bento-tile" aria-labelledby="bento-dashboard">
+            <div class="bento-tile-copy">
+              <h3 id="bento-dashboard">Creator Dashboard</h3>
+              <p class="bento-tile-desc">Check play counts, archive builds, and read beta feedback.</p>
+            </div>
+            <a class="text-link" href="./dashboard.html">Open dashboard</a>
+          </section>
+          <section class="bento-tile bento-tile--wide" aria-labelledby="bento-account">
+            <div class="bento-tile-copy">
+              <h3 id="bento-account">Developer Profile</h3>
+              <p class="bento-tile-desc">Check your Closed Beta approval status and keep your display name and bio up to
+                date.</p>
+            </div>
+            <a class="text-link" href="./account.html">Your account</a>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <span>AIdevGame Closed Beta</span>
+    <div class="footer-links">
+      <a class="text-link" href="./explore.html">Explore</a>
+      <a class="text-link" href="./privacy.html">Privacy</a>
+      <a class="text-link" href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+
+</html>

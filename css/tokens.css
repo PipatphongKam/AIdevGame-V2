@@ -1,0 +1,160 @@
+/* Hallmark · redesign: restyle · genre: atmospheric · theme: brand · surface: absolute · hero: Poster (/), Split (/login) · nav: split-bar · footer: hairline · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, adapted the requested split-screen glass auth layout into AIdevGame's emerald-obsidian token system and local concept-art showcase while removing non-functional OAuth and invented testimonials */
+/* Hallmark · waive 7b · surface: absolute declared in stamp · AIdevGame DESIGN_SPEC locks pure black #000000 canvas for the 3D cover gallery and high-contrast dark studio surfaces */
+/* Hallmark · dismissed 58 · the landing h1 contains sr-only Play plus kinetic spans counted twice by static text split; visible headline is 6 words */
+
+@font-face {
+  font-family: "Stack Sans Headline";
+  src: url("../assets/fonts/stack-sans-headline-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("../assets/fonts/noto-sans-thai-thai.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Core palette (AIdevGame DESIGN_SPEC + emerald-tinted obsidian neutrals) */
+  --color-bg: #000000;
+  --color-surface: oklch(15.5% 0.008 155);
+  --color-surface-elevated: oklch(19.5% 0.01 155);
+  --color-surface-hover: oklch(23% 0.014 155);
+  --color-surface-disabled: oklch(17% 0.006 155);
+  --color-input-bg: oklch(11.5% 0.006 155);
+
+  --color-text: oklch(92.5% 0.006 155);
+  --color-text-secondary: oklch(78% 0.008 155);
+  --color-muted: oklch(67% 0.01 155);
+  --color-text-disabled: oklch(64% 0.008 155);
+
+  --color-accent: #24ff84;
+  --color-accent-hover: oklch(88% 0.19 152);
+  --color-accent-active: oklch(79% 0.2 152);
+  --color-accent-ink: oklch(12% 0.02 155);
+  --color-accent-tint: oklch(23% 0.055 152);
+  --color-focus: #24ff84;
+
+  --color-border: oklch(26% 0.008 155);
+  --color-border-strong: oklch(44% 0.012 155);
+  --color-border-hover: oklch(58% 0.016 155);
+
+  /* Semantic status tokens (paired ink + subtle surface + edge) */
+  --color-status-published-ink: oklch(86% 0.16 152);
+  --color-status-published-bg: oklch(20% 0.045 152);
+  --color-status-published-border: oklch(42% 0.1 152);
+
+  --color-status-draft-ink: oklch(85% 0.1 82);
+  --color-status-draft-bg: oklch(20% 0.032 82);
+  --color-status-draft-border: oklch(40% 0.075 82);
+
+  --color-status-muted-ink: oklch(78% 0.008 155);
+  --color-status-muted-bg: oklch(19% 0.008 155);
+  --color-status-muted-border: oklch(34% 0.01 155);
+
+  --color-error: oklch(82% 0.13 20);
+  --color-error-bg: oklch(20% 0.05 20);
+  --color-error-border: oklch(45% 0.11 20);
+
+  /* Gallery & hero readability scrims (lifted from animations/styles) */
+  --color-cover-bg: oklch(18% 0.012 195);
+  --color-cover-edge: oklch(92% 0.01 155 / 0.26);
+  --color-gallery-bloom-center: oklch(22% 0.032 162);
+  --color-gallery-bloom-mid: oklch(12% 0.014 185);
+  --color-scrim-solid: oklch(2% 0.006 155);
+  --color-scrim-deep: oklch(2% 0.006 155 / 0.86);
+  --color-scrim-mid: oklch(2% 0.006 155 / 0.68);
+  --color-scrim-soft: oklch(2% 0.006 155 / 0.22);
+  --color-hero-shadow: oklch(2% 0.006 155 / 0.68);
+  --color-header-bg: oklch(4% 0.008 155 / 0.72);
+
+  /* Global Ribbon Field background (emerald-obsidian adaptation of 21st.dev stripes) */
+  --color-ribbon-base: #040907;
+  --color-ribbon-mist: #1f6b47;
+  --color-ribbon-accent: #18a65a;
+  --color-ribbon-deep: #061b12;
+  --color-ribbon-tail: #082422;
+  --color-ribbon-vignette: oklch(2% 0.006 155 / 0.56);
+  --color-ribbon-veil: oklch(2% 0.006 155 / 0.42);
+  --ribbon-blur: 20px;
+
+  /* Interactive MagicBento frame tokens (AIdevGame emerald signal) */
+  --magic-glow-rgb: 36, 255, 132;
+  --magic-spotlight-radius: 300px;
+  --magic-mask-solid: #000000;
+  --magic-sheen: linear-gradient(155deg, oklch(92% 0.01 155 / 0.05) 0%, transparent 48%);
+  --magic-shadow: 0 12px 32px oklch(2% 0.006 155 / 0.42);
+
+  /* Auth split-screen glass & showcase scrim tokens */
+  --color-auth-field-bg: oklch(14% 0.008 155 / 0.72);
+  --color-auth-field-hover: oklch(18% 0.011 155 / 0.86);
+  --color-auth-field-focus: oklch(22% 0.042 152 / 0.42);
+  --color-auth-glass-bg: oklch(11% 0.012 155 / 0.72);
+  --color-auth-glass-border: oklch(92% 0.01 155 / 0.16);
+  --color-auth-scrim-top: oklch(2% 0.006 155 / 0.28);
+  --color-auth-scrim-mid: oklch(2% 0.006 155 / 0.14);
+  --color-auth-scrim-bottom: oklch(2% 0.006 155 / 0.78);
+
+  /* Typography */
+  --font-display: "Stack Sans Headline", Inter, Arial, sans-serif;
+  --font-body: Inter, Arial, sans-serif;
+  --font-thai: "Noto Sans Thai", "IBM Plex Sans Thai", Inter, Tahoma, Arial, sans-serif;
+
+  /* Spacing scale (4px rhythm) */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+
+  /* Radii (concentric rounded scale) */
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-bento: 1.5rem;
+  --radius-auth-field: 0.75rem;
+  --radius-auth-card: 1rem;
+  --radius-auth-frame: 1.375rem;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --page-gutter: clamp(1rem, 4vw, 4rem);
+  --content-max: 80rem;
+  --platform-max: 76rem;
+  --form-max: 44rem;
+  --account-max: 36rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --transition-fast: 220ms;
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky-nav: 300;
+  --z-skip: 500;
+}

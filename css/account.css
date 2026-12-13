@@ -1,0 +1,190 @@
+.account-page {
+  inline-size: min(100%, var(--account-max));
+  min-block-size: 62svh;
+  margin-inline: auto;
+  padding: clamp(var(--space-xl), 7vw, 4.5rem) var(--page-gutter);
+}
+
+.account-page h1, .account-page h2 {
+  font-family: var(--font-display);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.account-page h1 {
+  margin-block-end: var(--space-sm);
+  font-size: clamp(2rem, 6.5vw, 3.25rem);
+}
+.account-page h2 {
+  font-size: 1.375rem;
+}
+.account-page > p {
+  color: var(--color-text-secondary);
+  max-inline-size: 56ch;
+}
+
+.account-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-lg);
+}
+.account-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-lg);
+}
+
+.account-panel {
+  display: grid;
+  gap: var(--space-md);
+  margin-block-start: var(--space-lg);
+  padding: clamp(1.25rem, 3.5vw, 1.75rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.account-panel form {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.account-field {
+  display: grid;
+  gap: var(--space-xs);
+  min-inline-size: 0;
+}
+
+.account-field label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.account-field input,
+.account-field textarea,
+.account-field select {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-input-bg);
+  color: var(--color-text);
+  font: inherit;
+  transition: border-color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
+}
+
+.account-field input::placeholder,
+.account-field textarea::placeholder {
+  color: var(--color-muted);
+}
+
+.account-field input:hover:not(:disabled),
+.account-field textarea:hover:not(:disabled),
+.account-field select:hover:not(:disabled) {
+  border-color: var(--color-border-hover);
+}
+
+.account-field input:focus-visible,
+.account-field textarea:focus-visible,
+.account-field select:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -1px;
+  border-color: var(--color-focus);
+}
+
+.account-field input:disabled,
+.account-field textarea:disabled,
+.account-field select:disabled {
+  background: var(--color-surface-disabled);
+  border-color: var(--color-border);
+  color: var(--color-text-disabled);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.account-field input[type="file"] {
+  padding: var(--space-xs);
+  border-style: dashed;
+  color: var(--color-text-secondary);
+}
+
+.account-field input[type="file"]::file-selector-button {
+  margin-inline-end: var(--space-sm);
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account-field input[type="file"]::file-selector-button:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.account-field textarea {
+  min-block-size: 6.5rem;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.account-field small {
+  min-block-size: 1lh;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.account-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  padding-block-start: var(--space-xs);
+  border-top: 1px solid var(--color-border);
+}
+.account-links a {
+  color: var(--color-accent);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.account-links a:hover { color: var(--color-accent-hover); }
+
+.account-message {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+}
+.account-message:empty { display: none; }
+.account-message a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.account-message[data-error="true"] {
+  border-color: var(--color-error-border);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.account-panel .button { justify-self: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .account-field input,
+  .account-field textarea,
+  .account-field select { transition: none; }
+}

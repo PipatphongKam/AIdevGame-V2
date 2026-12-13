@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse and filter browser games built with AI on AIdevGame.">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Explore games | AIdevGame</title>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/account.css">
+  <link rel="stylesheet" href="./css/platform.css">
+  <script type="module" src="./js/ribbon-bg.js"></script>
+  <script type="module" src="./js/text-blur.js"></script>
+  <script type="module" src="./js/magic-frames.js"></script>
+  <script type="module" src="./js/explore.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header account-header">
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>AIdev<span>Game</span></a>
+    <nav aria-label="Main navigation">
+      <a class="text-link" href="./explore.html" aria-current="page">Explore</a>
+      <a class="text-link" href="./dashboard.html">Creator dashboard</a>
+      <a class="text-link" href="./account.html">Account</a>
+    </nav>
+  </header>
+  <main class="platform-page" id="main" tabindex="-1">
+    <div class="page-head">
+      <div class="page-head-copy">
+        <h1>Explore games</h1>
+        <p class="page-lead">Search published browser games by title, category, or AI tool.</p>
+      </div>
+      <a class="button button--outline" href="./publish.html">Publish game</a>
+    </div>
+    <form id="game-filters" class="game-filters" role="search">
+      <div class="account-field"><label for="game-title">Game title</label><input type="search" id="game-title"
+          name="title" maxlength="100" placeholder="Title keyword"></div>
+      <div class="account-field"><label for="game-category">Category</label><select id="game-category" name="category">
+          <option value="">All categories</option>
+        </select></div>
+      <div class="account-field"><label for="game-tool">AI tool</label><input type="search" id="game-tool" name="tool"
+          maxlength="100" placeholder="Exact tool name"></div>
+      <button type="submit" class="button button--primary">Search</button>
+    </form>
+    <p id="game-status" class="account-message" role="status" tabindex="-1">Loading…</p>
+    <div class="game-grid" id="game-grid"></div>
+    <nav class="inline-actions pagination-bar" aria-label="Game results pages">
+      <button type="button" class="button button--outline" id="newer-games" hidden>Newer games</button>
+      <button type="button" class="button button--outline" id="older-games" hidden>Older games</button>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <span>AIdevGame Closed Beta</span>
+    <div class="footer-links">
+      <a class="text-link" href="./index.html">Home</a>
+      <a class="text-link" href="./privacy.html">Privacy</a>
+    </div>
+  </footer>
+</body>
+
+</html>
